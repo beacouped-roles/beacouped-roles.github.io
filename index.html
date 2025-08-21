@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Among Us — Beaucouped Roles Mod (Fan‑Made)</title>
+  <meta name="description" content="A fan-made Among Us mod introducing fresh roles, new tasks, and wild win conditions. Trailer, features, and roadmap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d16;     /* deep space */
+      --panel:#121528;  /* card bg */
+      --muted:#8e93b3;
+      --text:#eef0ff;
+      --accent:#7a5cff; /* purple */
+      --accent-2:#2ad0ff; /* cyan */
+      --success:#31d0aa;
+      --warn:#ffcc66;
+      --danger:#ff5f86;
+      --glow:0 0 24px rgba(122,92,255,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Outfit', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif; 
+      background: radial-gradient(1000px 600px at 85% -10%, rgba(42,208,255,.15), transparent 60%),
+                  radial-gradient(700px 500px at -10% 20%, rgba(122,92,255,.22), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    img{max-width:100%; height:auto}
+    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(8px);
+      background: linear-gradient(to bottom, rgba(11,13,22,.9), rgba(11,13,22,.45));
+      border-bottom:1px solid rgba(122,92,255,.15);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; gap:12px; align-items:center}
+    .brand-logo{width:36px; height:36px; border-radius:10px; 
+      background: conic-gradient(from 120deg, var(--accent), var(--accent-2));
+      box-shadow: var(--glow);
+    }
+    .brand h1{font-size:18px; letter-spacing:.3px; margin:0}
+    .nav a.btn{padding:10px 16px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#0b0d16; font-weight:700}
+
+    /* Hero */
+    .hero{position:relative; padding:72px 0 40px}
+    .hero .eyebrow{display:inline-flex; align-items:center; gap:8px; font-weight:600; color:var(--muted); background:rgba(122,92,255,.15); border:1px solid rgba(122,92,255,.25); padding:6px 10px; border-radius:999px}
+    .hero h2{font-size:44px; line-height:1.05; margin:16px 0}
+    .hero p{max-width:760px; color:var(--muted); font-size:18px}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:14px; border:1px solid rgba(122,92,255,.35); background:rgba(18,21,40,.8); color:var(--text); font-weight:700}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#0b0d16; border:none}
+    .note{font-size:13px; color:var(--muted)}
+
+    /* Countdown */
+    .countdown{display:flex; gap:10px; margin-top:18px}
+    .cd-box{width:90px; text-align:center; background:var(--panel); border:1px solid rgba(122,92,255,.2); border-radius:16px; padding:10px}
+    .cd-box .num{font-size:28px; font-weight:800}
+    .cd-box .lbl{font-size:11px; color:var(--muted); letter-spacing:.4px}
+
+    /* Feature grid */
+    section{padding:56px 0}
+    .section-title{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:20px}
+    .section-title h3{margin:0; font-size:28px}
+    .grid{display:grid; gap:16px}
+    .roles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--panel); padding:18px; border-radius:18px; border:1px solid rgba(122,92,255,.18)}
+    .chip{display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; letter-spacing:.3px; font-weight:700}
+    .chip.good{background:rgba(49,208,170,.12); color:var(--success); border:1px solid rgba(49,208,170,.35)}
+    .chip.chaos{background:rgba(255,95,134,.12); color:var(--danger); border:1px solid rgba(255,95,134,.35)}
+    .chip.trick{background:rgba(255,204,102,.12); color:var(--warn); border:1px solid rgba(255,204,102,.35)}
+    .role-title{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .role-title h4{margin:0; font-size:18px}
+    .card p{color:var(--muted); margin-top:8px}
+
+    /* Trailer & signup */
+    .media{display:grid; grid-template-columns:1.2fr .8fr; gap:20px}
+    .panel{background:var(--panel); border:1px solid rgba(122,92,255,.2); border-radius:18px; padding:16px}
+    .panel h4{margin:0 0 8px}
+    .input{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(122,92,255,.25); background:#0f1224; color:var(--text)}
+    .stack{display:flex; flex-direction:column; gap:12px}
+
+    /* Roadmap */
+    .roadmap{position:relative}
+    .step{display:grid; grid-template-columns:64px 1fr; gap:14px; align-items:start}
+    .bullet{width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,var(--accent),transparent); display:grid; place-items:center; font-weight:800; border:1px solid rgba(122,92,255,.35)}
+
+    /* Footer */
+    footer{padding:40px 0 64px; border-top:1px dashed rgba(122,92,255,.25); color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .media{grid-template-columns:1fr}
+      .hero h2{font-size:36px}
+      .cd-box{width:76px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <h1>Beaucouped Roles Mod <span style="opacity:.55; font-weight:400">(Fan‑Made)</span></h1>
+      </div>
+      <nav>
+        <a class="btn" href="#roles">Roles</a>
+        <a class="btn" href="#roadmap">Roadmap</a>
+        <a class="btn" href="#trailer">Trailer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">🚀 Upcoming • Fan Project • Compatible with Among Us (PC)</span>
+        <h2>Spy, swap, and outsmart with <span style="color:var(--accent-2); text-shadow:0 0 20px rgba(42,208,255,.3)">brand‑new roles</span> for crews & impostors.</h2>
+        <p>Introducing a community‑made and free to download mod that spices up <em>Among Us</em> with unique powers, fresh tasks, chaotic win conditions, and new cosmetics (which can be purchased from our Store)
+        </p>
+        <div class="cta-row">
+          <span class="note">Target release: <strong>October 31, 2025</strong></span>
+        </div>
+
+        <div class="countdown" role="timer" aria-live="polite">
+          <div class="cd-box"><div class="num" id="d">—</div><div class="lbl">Days</div></div>
+          <div class="cd-box"><div class="num" id="h">—</div><div class="lbl">Hours</div></div>
+          <div class="cd-box"><div class="num" id="m">—</div><div class="lbl">Minutes</div></div>
+          <div class="cd-box"><div class="num" id="s">—</div><div class="lbl">Seconds</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="container">
+        <div class="section-title">
+          <h3>Meet the Roles</h3>
+          <span class="note">Also includes all roles from the vanilla <em>Among Us</em>Game</span>
+        </div>
+        <div class="grid roles">
+          <article class="card" title="Unleash a clone of yourself.">
+            <div class="role-title">
+              <h4>Body Double</h4>
+              <span class="chip good">Crew</span>
+            </div>
+            <p>Let a clone of yourself let lose to bait imposters who may try to kill you</p>
+          </article>
+          <article class="card" title="Forge a fake task completion bar once per meeting.">
+            <div class="role-title">
+              <h4>Saboteur</h4>
+              <span class="chip chaos">Impostor</span>
+            </div>
+            <p>Revert the crewmates progress with tasks by messing up wires, changing engine alignment, and rediverting power to incorrect locations.</p>
+          </article>
+          <article class="card" title="Get a list of five random locations a player went in a meeting.">
+            <div class="role-title">
+              <h4>Oracle</h4>
+              <span class="chip good">Crew</span>
+            </div>
+            <p>Select a single player per round and get a list of five random locations they entered..</p>
+          </article>
+          <article class="card" title="Swap positions with a random player once per game—chaos!">
+            <div class="role-title">
+              <h4>Teleporter</h4>
+              <span class="chip trick">Neutral</span>
+            </div>
+            <p>Scramble the map with a risky swap that can save—or doom—you.</p>
+          </article>
+          <article class="card" title="Hack cameras and admin to show spoofed information.">
+            <div class="role-title">
+              <h4>Hacker</h4>
+              <span class="chip chaos">Imposter</span>
+            </div>
+            <p>Avoid being detected by cameras and admin by spoofing what is shown to any cams/admin campers! Frame other players for killing.</p>
+          </article>
+          <article class="card" title="Wins if voted out while alive.">
+            <div class="role-title">
+              <h4>Jester</h4>
+              <span class="chip trick">Neutral</span>
+            </div>
+            <p>Cause mayhem and bait votes. You’re not sus—you <em>want</em> to be sus.</p>
+          </article>
+          <article class="card" title="Disguise as last player touched for 15s (visual tells exist).">
+            <div class="role-title">
+              <h4>Sheriff</h4>
+              <span class="chip good">Crew</span>
+            </div>
+            <p>Be the hero of the game and kill someone you believe is the imposter. Be confident in your judgement as if you try to kill an innocent you die!</p>
+          </article>
+          <article class="card" title="Create a one‑time protective bubble for a teammate.">
+            <div class="role-title">
+              <h4>Guardian</h4>
+              <span class="chip good">Crew</span>
+            </div>
+            <p>Bodyguard role that can nullify a single kill if timed just right.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trailer">
+      <div class="container media">
+        <div class="panel">
+          <h4>Teaser Trailer</h4>
+          <div style="aspect-ratio:16/9; background:#0f1224; border:1px dashed rgba(122,92,255,.35); border-radius:12px; display:grid; place-items:center;">
+            <p class="note"><em>Coming soon!</em></p>
+          </div>
+        </div>
+        <div id="trailer" class="panel stack">
+          <h4>Development Log</h4>
+          <p class="note">2025/08/14 - Started development of the site for Beaucouped Roles</p>
+          <p class="note">2025/08/18 - Contracted artists to draw sprites and assets for our Mod</p>
+          <p class="note">2025/09/22 - Started creator outreach to advertise our mod</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-title">
+          <h3>Roadmap</h3>
+          <span class="note">Subject to change as we test & iterate</span>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:20px">
+          <div class="card step">
+            <div class="bullet">Q3</div>
+            <div>
+              <h4>Alpha Build</h4>
+              <p class="note">Core roles, basic UI, local testing, crash fixes.</p>
+            </div>
+          </div>
+          <div class="card step">
+            <div class="bullet">Q4</div>
+            <div>
+              <h4>Beta + Trailer</h4>
+              <p class="note">Public playtests, balance passes, new cosmetics.</p>
+            </div>
+          </div>
+          <div class="card step">
+            <div class="bullet">Q1</div>
+            <div>
+              <h4>1.0 Release</h4>
+              <p class="note">Cross‑platform PC build, localization pass, mod SDK docs.</p>
+            </div>
+          </div>
+          <div class="card step">
+            <div class="bullet">Q2</div>
+            <div>
+              <h4>Post‑Launch</h4>
+              <p class="note">Ranked playlists, seasonal events, additional neutral roles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container media">
+        <div class="panel">
+          <h4>How It Works</h4>
+          <ol>
+            <li>Own a legitimate copy of <em>Among Us</em> on PC (Steam/Epic).</li>
+            <li>Download the mod loader & drop the mod folder into your game directory.</li>
+            <li>Open <em>Among Us</em>.</li>
+            <li>Create a private room to play with your friends or join a public lobby!.</li>
+          </ol>
+          <p class="note">We are not affiliated with Innersloth. This is a free, fan‑made project.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Beaucouped Roles Mod — Fan project for Among Us. All trademarks are property of their respective owners. Not affiliated with or endorsed by Innersloth. Still in early development</p>
+    </div>
+  </footer>
+
+  <script>
+    // Countdown to October 31, 2025 00:00:00 local time
+    (function(){
+      const target = new Date('2025-10-31T00:00:00');
+      const els = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+      function tick(){
+        const now = new Date();
+        let diff = Math.max(0, target - now);
+        const s = Math.floor(diff/1000)%60;
+        const m = Math.floor(diff/1000/60)%60;
+        const h = Math.floor(diff/1000/60/60)%24;
+        const d = Math.floor(diff/1000/60/60/24);
+        els.d.textContent = d; els.h.textContent = h; els.m.textContent = m; els.s.textContent = s;
+        if(diff>0) requestAnimationFrame(()=>setTimeout(tick, 250));
+      }
+      tick();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
